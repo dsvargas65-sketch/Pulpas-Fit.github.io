@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tienda WhatsApp | Packs de Pulpas Congeladas</title>
+  <meta name="description" content="Packs de 7 tomas de pulpas 100% naturales. Elige tu mix y pide por WhatsApp." />
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --card:#121a24;
+      --muted:#a7b6c9;
+      --text:#e9f0f7;
+      --line: rgba(255,255,255,.10);
+      --shadow: 0 18px 45px rgba(0,0,0,.45);
+      --radius: 18px;
+      --max: 1100px;
+      --brand:#22c55e;
+      --brand2:#16a34a;
+      --ring: rgba(34,197,94,.22);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--text);
+      background: radial-gradient(900px 420px at 20% 0%, rgba(34,197,94,.16), transparent 60%),
+                  radial-gradient(900px 420px at 80% 0%, rgba(59,130,246,.10), transparent 55%),
+                  var(--bg);
+      line-height:1.5;
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:22px}
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    /* Header (tipo ejemplo) */
+    header{padding:18px 0 6px}
+    .hero{
+      padding:18px;
+      display:flex;
+      gap:14px;
+      align-items:flex-start;
+      flex-wrap:wrap;
+    }
+    .logo{
+      width:64px; height:64px;
+      border-radius:20px;
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      box-shadow: 0 12px 28px rgba(34,197,94,.22);
+      display:grid; place-items:center;
+      font-size:30px;
+      flex: 0 0 auto;
+    }
+    .titleBlock{flex:1 1 420px}
+    h1{margin:0; font-size:28px; line-height:1.15}
+    .sub{margin-top:6px; color:var(--muted); font-weight:800}
+    .desc{margin:10px 0 0; color:var(--muted)}
+    .actions{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+      margin-top:12px;
+    }
+    .pill{
+      display:inline-flex; gap:8px; align-items:center;
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      color:var(--muted);
+      font-weight:800;
+      font-size:13px;
+    }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:14px;
+      font-weight:900;
+      cursor:pointer;
+      transition: transform .08s ease, background .15s ease, border .15s ease;
+      user-select:none;
+    }
+    .btn:hover{background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.14)}
+    .btn:active{transform: translateY(1px)}
+    .btn.primary{
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      border-color: transparent;
+      color:#06110a;
+      box-shadow: 0 14px 40px rgba(34,197,94,.18);
+    }
+    .muted{color:var(--muted)}
+
+    /* Categories (tipo ejemplo) */
+    .cats{
+      margin-top:14px;
+      padding:12px 14px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      border-top:1px solid rgba(255,255,255,.08);
+    }
+    .cat{
+      padding:9px 12px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      color:var(--muted);
+      font-weight:900;
+      font-size:13px;
+      cursor:pointer;
+    }
+    .cat.active{
+      background: rgba(34,197,94,.18);
+      border-color: rgba(34,197,94,.35);
+      color: var(--text);
+      box-shadow: 0 0 0 4px var(--ring);
+    }
+
+    /* Products grid */
+    main{padding:10px 0 80px}
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:14px;
+      margin-top:14px;
+    }
+    .product{
+      padding:12px;
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .img{
+      border-radius:16px;
+      height:140px;
+      background:
+        radial-gradient(180px 80px at 30% 30%, rgba(34,197,94,.35), transparent 60%),
+        radial-gradient(220px 100px at 70% 70%, rgba(59,130,246,.22), transparent 60%),
+        rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+      position:relative;
+      display:grid;
+      place-items:center;
+      font-size:34px;
+    }
+    .badge{
+      position:absolute;
+      top:10px; left:10px;
+      font-size:12px;
+      font-weight:950;
+      padding:5px 9px;
+      border-radius:999px;
+      background: rgba(0,0,0,.38);
+      border: 1px solid rgba(255,255,255,.12);
+      color: var(--text);
+      backdrop-filter: blur(8px);
+    }
+    .name{font-weight:950; margin:0; font-size:14px}
+    .priceRow{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      margin-top:auto;
+    }
+    .price{
+      font-weight:950;
+      padding:6px 10px;
+      border-radius:999px;
+      background: rgba(34,197,94,.95);
+      color:#06110a;
+    }
+    .link{
+      color: var(--text);
+      font-weight:900;
+      font-size:13px;
+      padding:8px 10px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      cursor:pointer;
+    }
+    .link:hover{background: rgba(255,255,255,.06)}
+
+    /* Modal detail */
+    .modalBackdrop{
+      position:fixed; inset:0;
+      background: rgba(0,0,0,.62);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:16px;
+      z-index:60;
+    }
+    .modalBackdrop.show{display:flex}
+    .modal{
+      width:min(900px, 100%);
+      border-radius:22px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(18,26,36,.96);
+      box-shadow: var(--shadow);
+    }
+    .modalTop{
+      padding:14px 16px;
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .modalBody{
+      display:grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap:0;
+    }
+    .modalImg{
+      min-height:260px;
+      background:
+        radial-gradient(260px 120px at 30% 30%, rgba(34,197,94,.35), transparent 60%),
+        radial-gradient(320px 150px at 70% 70%, rgba(59,130,246,.22), transparent 60%),
+        rgba(255,255,255,.04);
+      border-right:1px solid rgba(255,255,255,.08);
+      display:grid; place-items:center;
+      font-size:60px;
+    }
+    .modalInfo{padding:16px}
+    .modalInfo h2{margin:0 0 6px; font-size:20px}
+    .sku{color:var(--muted); font-size:12px; font-weight:900}
+    .modalInfo .desc2{margin:12px 0 0; color:var(--muted)}
+    .qtyRow{
+      margin-top:14px;
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between;
+      padding-top:14px;
+      border-top:1px solid rgba(255,255,255,.08);
+    }
+    .qty{
+      display:flex; align-items:center; gap:10px;
+      color:var(--muted);
+      font-weight:900;
+      font-size:13px;
+    }
+    input[type="number"]{
+      width:88px;
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.03);
+      color:var(--text);
+      outline:none;
+      font-size:14px;
+    }
+    input[type="number"]:focus{box-shadow:0 0 0 4px var(--ring); border-color: rgba(34,197,94,.45)}
+    .close{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      color:var(--text);
+      border-radius:12px;
+      padding:8px 10px;
+      font-weight:950;
+      cursor:pointer;
+    }
+
+    /* Cart (floating) */
+    .cartBtn{
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 70;
+      border-radius: 999px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+    }
+    .count{
+      display:inline-grid; place-items:center;
+      min-width:22px; height:22px;
+      padding:0 7px;
+      border-radius:999px;
+      background: rgba(0,0,0,.35);
+      border:1px solid rgba(255,255,255,.12);
+      font-size:12px;
+      font-weight:950;
+    }
+
+    .drawerBackdrop{
+      position:fixed; inset:0;
+      background: rgba(0,0,0,.55);
+      display:none;
+      z-index:80;
+    }
+    .drawerBackdrop.show{display:block}
+    .drawer{
+      position:fixed;
+      top:0; right:0;
+      height:100%;
+      width:min(420px, 92vw);
+      background: rgba(18,26,36,.98);
+      border-left:1px solid rgba(255,255,255,.10);
+      box-shadow: var(--shadow);
+      transform: translateX(105%);
+      transition: transform .18s ease;
+      z-index:81;
+      display:flex; flex-direction:column;
+    }
+    .drawer.show{transform: translateX(0)}
+    .drawerTop{
+      padding:14px 16px;
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .drawerBody{padding:14px 16px; overflow:auto}
+    .lineItem{
+      padding:12px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.08);
+      background: rgba(0,0,0,.18);
+      margin-bottom:10px;
+    }
+    .lineItem b{display:block}
+    .drawerFoot{
+      margin-top:auto;
+      padding:14px 16px;
+      border-top:1px solid rgba(255,255,255,.08);
+      display:grid; gap:10px;
+    }
+    .totalRow{
+      display:flex; align-items:center; justify-content:space-between;
+      font-weight:950;
+    }
+    .small{font-size:12px; color:var(--muted)}
+    .danger{
+      background: rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.10);
+      color:var(--text);
+    }
+
+    /* Toast */
+    .toast{
+      position: fixed; bottom: 86px; left: 50%;
+      transform: translateX(-50%);
+      background: rgba(18,26,36,.92);
+      border: 1px solid rgba(255,255,255,.10);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      display:none;
+      gap:10px; align-items:center;
+      max-width: min(560px, calc(100% - 24px));
+      z-index: 90;
+    }
+    .toast.show{display:flex}
+    .toast .dot{
+      width:10px; height:10px; border-radius:50%;
+      background: var(--brand);
+      box-shadow: 0 0 0 6px rgba(34,197,94,.12);
+      flex:0 0 auto;
+    }
+
+    /* Responsive */
+    @media (max-width: 1050px){ .grid{grid-template-columns: repeat(3, 1fr)} }
+    @media (max-width: 820px){ .grid{grid-template-columns: repeat(2, 1fr)} .modalBody{grid-template-columns: 1fr} .modalImg{border-right:none; border-bottom:1px solid rgba(255,255,255,.08)} }
+    @media (max-width: 460px){ .grid{grid-template-columns: 1fr} }
+  </style>
+</head>
+
+<body>
+  <!-- HEADER tipo Tienda WhatsApp -->
+  <div class="wrap">
+    <header class="card">
+      <div class="hero">
+        <div class="logo" id="logoEmoji" aria-hidden="true">🥭</div>
+
+        <div class="titleBlock">
+          <!-- EDITA ESTO -->
+          <h1 id="storeName">Pulpas del Campo</h1>
+          <div class="sub">Tienda WhatsApp</div>
+
+          <!-- EDITA ESTO -->
+          <p class="desc" id="storeDesc">
+            Pulpas 100% naturales para jugos saludables. Vendemos <b>packs de 7 tomas</b> (porciones congeladas listas).
+            Ideal para jugos verdes, digestión y control de peso. Solo <b>licuar</b> y listo.
+          </p>
+
+          <div class="actions">
+            <span class="pill">✅ 100% natural</span>
+            <span class="pill">🧊 Congelado</span>
+            <span class="pill">⏱️ Listo en 1 minuto</span>
+
+            <a class="btn primary" id="btnWhatsHeader" href="#">💬 Pedir por WhatsApp</a>
+            <a class="btn" id="btnCall" href="tel:+51000000000">📞 Llamar</a>
+          </div>
+          <p class="muted" style="margin:10px 0 0; font-weight:800">
+            Entregas: <span id="deliveryZone">Lima (Miraflores, San Isidro, Surco y más)</span> • Horario: <span id="schedule">Lun–Sáb 8:00–19:00</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Categorías (como el ejemplo muestra Todo / Batidos / Fruta...) -->
+      <div class="cats" role="navigation" aria-label="Categorías">
+        <button class="cat active" data-cat="todo">Todo</button>
+        <button class="cat" data-cat="verdes">Jugos Verdes</button>
+        <button class="cat" data-cat="digest">Digestión</button>
+        <button class="cat" data-cat="peso">Control de peso</button>
+        <button class="cat" data-cat="fruta">Fruta natural</button>
+      </div>
+    </header>
+
+    <!-- LISTADO DE PRODUCTOS (tipo cards del ejemplo con “Ver detalles”) -->
+    <main>
+      <div class="grid" id="grid"></div>
+    </main>
+  </div>
+
+  <!-- MODAL DETALLE (simula “Ver detalles” del ejemplo) -->
+  <div class="modalBackdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Detalle del producto">
+      <div class="modalTop">
+        <div style="font-weight:950">Detalle</div>
+        <button class="close" id="closeModal" type="button">✕</button>
+      </div>
+
+      <div class="modalBody">
+        <div class="modalImg" id="modalImg">🥤</div>
+        <div class="modalInfo">
+          <h2 id="modalName">Producto</h2>
+          <div class="sku" id="modalSku">SKU</div>
+
+          <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap; align-items:center">
+            <span class="price" id="modalPrice">S/ 0</span>
+            <span class="pill" id="modalCat">Categoría</span>
+          </div>
+
+          <div class="desc2" id="modalDesc">Descripción</div>
+
+          <div class="qtyRow">
+            <div class="qty">
+              Cantidad:
+              <input id="modalQty" type="number" min="1" value="1" />
+            </div>
+            <button class="btn primary" id="addToCartBtn" type="button">🛒 Agregar al carrito</button>
+          </div>
+
+          <p class="small" style="margin:12px 0 0">
+            Tip: agrega notas al final del pedido (“sin jengibre”, “sin semillas”, etc.).
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTÓN CARRITO -->
+  <button class="btn primary cartBtn" id="openCart" type="button">
+    🧾 Carrito <span class="count" id="cartCount">0</span>
+  </button>
+
+  <!-- DRAWER CARRITO -->
+  <div class="drawerBackdrop" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside class="drawer" id="drawer" aria-label="Carrito">
+    <div class="drawerTop">
+      <div style="font-weight:950">Tu carrito</div>
+      <button class="close" id="closeCart" type="button">✕</button>
+    </div>
+
+    <div class="drawerBody" id="cartItems">
+      <p class="muted" id="emptyCart">Aún no agregas productos.</p>
+    </div>
+
+    <div class="drawerFoot">
+      <div class="totalRow">
+        <span>Total</span>
+        <span id="cartTotal">S/ 0</span>
+      </div>
+
+      <textarea id="orderNotes" placeholder="Notas (opcional): Ej. sin jengibre, entrega 6pm, etc."
+        style="width:100%; min-height:80px; padding:11px 12px; border-radius:14px; border:1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.03); color:var(--text); outline:none; resize:vertical"></textarea>
+
+      <button class="btn primary" id="checkoutWhats" type="button">💬 Enviar pedido por WhatsApp</button>
+      <button class="btn danger" id="clearCart" type="button">🧹 Vaciar carrito</button>
+      <div class="small">El pedido se envía como mensaje a WhatsApp.</div>
+    </div>
+  </aside>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <div class="dot" aria-hidden="true"></div>
+    <div id="toastText">Listo</div>
+  </div>
+
+  <script>
+    // =========================
+    // EDITA ESTO (TU NEGOCIO)
+    // =========================
+    const WHATSAPP_NUMBER = "51900000000"; // Perú: 51 + número, sin "+"
+    const CURRENCY = "S/";
+    const STORE_NAME = "Pulpas del Campo";
+    const LOGO_EMOJI = "🥭";
+    const DELIVERY_ZONE = "Lima (Miraflores, San Isidro, Surco, La Molina)";
+    const SCHEDULE = "Lun–Sáb 8:00–19:00";
+
+    // Productos (packs 7 tomas, estilo ejemplo: nombre, precio, sku y descripción con ingredientes)
+    // Puedes cambiar emojis por fotos reales después.
+    const PRODUCTS = [
+      {
+        id: "PV-001",
+        cat: "verdes",
+        badge: "VERDE",
+        emoji: "🥬",
+        name: "PACK VERDE DETOX (7 tomas)",
+        price: 49,
+        desc: "Pulpa 100% natural. Ingredientes: espinaca + pepino + apio + piña + limón. Presentación: 7 porciones listas para licuar."
+      },
+      {
+        id: "DG-002",
+        cat: "digest",
+        badge: "DIGESTIÓN",
+        emoji: "🍍",
+        name: "PACK DIGESTIÓN LIGERA (7 tomas)",
+        price: 49,
+        desc: "Pulpa 100% natural. Ingredientes: piña + papaya + jengibre + limón + menta. Presentación: 7 porciones listas para licuar."
+      },
+      {
+        id: "PS-003",
+        cat: "peso",
+        badge: "PESO",
+        emoji: "🫐",
+        name: "PACK CONTROL DE PESO (7 tomas)",
+        price: 49,
+        desc: "Pulpa 100% natural. Ingredientes: frutos rojos + piña + chía + limón. Presentación: 7 porciones listas para licuar."
+      },
+      {
+        id: "FR-004",
+        cat: "fruta",
+        badge: "FRUTA",
+        emoji: "🍓",
+        name: "PACK FRUTOS ROJOS (7 tomas)",
+        price: 45,
+        desc: "Pulpa 100% natural. Ingredientes: fresa + arándano + mora. Presentación: 7 porciones listas para licuar."
+      },
+      {
+        id: "FR-005",
+        cat: "fruta",
+        badge: "FRUTA",
+        emoji: "🥭",
+        name: "PACK MANGO PIÑA (7 tomas)",
+        price: 45,
+        desc: "Pulpa 100% natural. Ingredientes: mango + piña. Presentación: 7 porciones listas para licuar."
+      },
+      {
+        id: "PV-006",
+        cat: "verdes",
+        badge: "VERDE",
+        emoji: "🥒",
+        name: "PACK VERDE ENERGÍA (7 tomas)",
+        price: 49,
+        desc: "Pulpa 100% natural. Ingredientes: pepino + manzana + espinaca + limón + jengibre. Presentación: 7 porciones listas para licuar."
+      },
+      {
+        id: "DG-007",
+        cat: "digest",
+        badge: "DIGESTIÓN",
+        emoji: "🍋",
+        name: "PACK LIMÓN + JENGIBRE (7 tomas)",
+        price: 49,
+        desc: "Pulpa 100% natural. Ingredientes: limón + piña + jengibre + menta. Presentación: 7 porciones listas para licuar."
+      },
+      {
+        id: "PS-008",
+        cat: "peso",
+        badge: "PESO",
+        emoji: "🥤",
+        name: "PACK PERSONALIZADO (7 tomas)",
+        price: 55,
+        desc: "Arma tu mezcla (2 a 5 ingredientes). Escríbenos por WhatsApp para escoger tus combinaciones."
+      }
+    ];
+
+    // =========================
+    // Helpers
+    // =========================
+    const money = (n) => `${CURRENCY} ${Number(n).toFixed(0)}`;
+    const catLabel = (c) => ({
+      todo: "Todo",
+      verdes: "Jugos Verdes",
+      digest: "Digestión",
+      peso: "Control de peso",
+      fruta: "Fruta natural",
+    }[c] || c);
+
+    const toast = (text) => {
+      const t = document.getElementById("toast");
+      document.getElementById("toastText").textContent = text;
+      t.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+    };
+
+    // Header setup
+    document.getElementById("storeName").textContent = STORE_NAME;
+    document.getElementById("logoEmoji").textContent = LOGO_EMOJI;
+    document.getElementById("deliveryZone").textContent = DELIVERY_ZONE;
+    document.getElementById("schedule").textContent = SCHEDULE;
+    document.getElementById("btnCall").setAttribute("href", "tel:+" + WHATSAPP_NUMBER);
+
+    // =========================
+    // Render products
+    // =========================
+    const grid = document.getElementById("grid");
+    let activeCat = "todo";
+    let activeProduct = null;
+
+    function renderGrid(){
+      grid.innerHTML = "";
+      const list = PRODUCTS.filter(p => activeCat === "todo" ? true : p.cat === activeCat);
+
+      list.forEach(p => {
+        const el = document.createElement("article");
+        el.className = "card product";
+        el.innerHTML = `
+          <div class="img" aria-hidden="true">
+            <span class="badge">${p.badge}</span>
+            <div>${p.emoji}</div>
+          </div>
+          <p class="name">${p.name}</p>
+          <div class="priceRow">
+            <span class="price">${money(p.price)}</span>
+            <button class="link" type="button" data-details="${p.id}">Ver detalles</button>
+          </div>
+        `;
+        grid.appendChild(el);
+      });
+
+      // bind details buttons
+      grid.querySelectorAll("[data-details]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-details");
+          const p = PRODUCTS.find(x => x.id === id);
+          openModal(p);
+        });
+      });
+    }
+
+    // Categories
+    document.querySelectorAll(".cat").forEach(b => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".cat").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        activeCat = b.getAttribute("data-cat");
+        renderGrid();
+      });
+    });
+
+    // =========================
+    // Modal details
+    // =========================
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const closeModalBtn = document.getElementById("closeModal");
+    const addToCartBtn = document.getElementById("addToCartBtn");
+
+    function openModal(p){
+      activeProduct = p;
+      document.getElementById("modalImg").textContent = p.emoji;
+      document.getElementById("modalName").textContent = p.name;
+      document.getElementById("modalSku").textContent = p.id;
+      document.getElementById("modalPrice").textContent = money(p.price);
+      document.getElementById("modalCat").textContent = catLabel(p.cat);
+      document.getElementById("modalDesc").textContent = p.desc;
+      document.getElementById("modalQty").value = 1;
+
+      modalBackdrop.classList.add("show");
+      modalBackdrop.setAttribute("aria-hidden", "false");
+    }
+
+    function closeModal(){
+      modalBackdrop.classList.remove("show");
+      modalBackdrop.setAttribute("aria-hidden", "true");
+      activeProduct = null;
+    }
+
+    closeModalBtn.addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", (e) => {
+      if(e.target === modalBackdrop) closeModal();
+    });
+
+    // =========================
+    // Cart + WhatsApp checkout
+    // =========================
+    const cart = new Map(); // id -> {product, qty}
+    const cartCountEl = document.getElementById("cartCount");
+    const cartItemsEl = document.getElementById("cartItems");
+    const emptyCartEl = document.getElementById("emptyCart");
+    const cartTotalEl = document.getElementById("cartTotal");
+
+    function cartCount(){
+      let c = 0;
+      for(const v of cart.values()) c += v.qty;
+      return c;
+    }
+
+    function cartTotal(){
+      let t = 0;
+      for(const v of cart.values()) t += v.product.price * v.qty;
+      return t;
+    }
+
+    function renderCart(){
+      const count = cartCount();
+      cartCountEl.textContent = count;
+
+      cartItemsEl.innerHTML = "";
+      if(count === 0){
+        emptyCartEl.style.display = "block";
+        cartItemsEl.appendChild(emptyCartEl);
+      }else{
+        emptyCartEl.style.display = "none";
+        for(const [id, item] of cart.entries()){
+          const div = document.createElement("div");
+          div.className = "lineItem";
+          div.innerHTML = `
+            <b>${item.qty} x ${item.product.name}</b>
+            <div class="small">${money(item.product.price)} c/u • Subtotal: ${money(item.product.price * item.qty)}</div>
+            <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap">
+              <button class="btn" type="button" data-dec="${id}">➖</button>
+              <button class="btn" type="button" data-inc="${id}">➕</button>
+              <button class="btn" type="button" data-del="${id}">🗑️ Quitar</button>
+            </div>
+          `;
+          cartItemsEl.appendChild(div);
+        }
+      }
+      cartTotalEl.textContent = money(cartTotal());
+
+      // bind buttons
+      cartItemsEl.querySelectorAll("[data-dec]").forEach(b => b.addEventListener("click", () => changeQty(b.getAttribute("data-dec"), -1)));
+      cartItemsEl.querySelectorAll("[data-inc]").forEach(b => b.addEventListener("click", () => changeQty(b.getAttribute("data-inc"), +1)));
+      cartItemsEl.querySelectorAll("[data-del]").forEach(b => b.addEventListener("click", () => removeItem(b.getAttribute("data-del"))));
+    }
+
+    function changeQty(id, delta){
+      const item = cart.get(id);
+      if(!item) return;
+      item.qty += delta;
+      if(item.qty <= 0) cart.delete(id);
+      renderCart();
+    }
+
+    function removeItem(id){
+      cart.delete(id);
+      renderCart();
+    }
+
+    addToCartBtn.addEventListener("click", () => {
+      if(!activeProduct) return;
+      const qty = Math.max(1, Number(document.getElementById("modalQty").value || 1));
+      const existing = cart.get(activeProduct.id) || { product: activeProduct, qty: 0 };
+      existing.qty += qty;
+      cart.set(activeProduct.id, existing);
+      renderCart();
+      toast("Agregado al carrito ✅");
+      closeModal();
+    });
+
+    // Drawer open/close
+    const openCartBtn = document.getElementById("openCart");
+    const drawer = document.getElementById("drawer");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    const closeCartBtn = document.getElementById("closeCart");
+
+    function openDrawer(){
+      drawerBackdrop.classList.add("show");
+      drawer.classList.add("show");
+      drawerBackdrop.setAttribute("aria-hidden", "false");
+    }
+    function closeDrawer(){
+      drawerBackdrop.classList.remove("show");
+      drawer.classList.remove("show");
+      drawerBackdrop.setAttribute("aria-hidden", "true");
+    }
+
+    openCartBtn.addEventListener("click", openDrawer);
+    closeCartBtn.addEventListener("click", closeDrawer);
+    drawerBackdrop.addEventListener("click", closeDrawer);
+
+    // Header WhatsApp
+    document.getElementById("btnWhatsHeader").addEventListener("click", (e) => {
+      e.preventDefault();
+      openDrawer();
+    });
+
+    // Clear cart
+    document.getElementById("clearCart").addEventListener("click", () => {
+      cart.clear();
+      renderCart();
+      toast("Carrito vacío 🧹");
+    });
+
+    // Checkout WhatsApp
+    function buildWhatsMessage(){
+      const lines = [];
+      lines.push(`Hola, soy ${STORE_NAME}. Quiero hacer un pedido:`);
+
+      if(cartCount() === 0){
+        lines.push("(Aún no agregué productos)");
+      }else{
+        for(const item of cart.values()){
+          lines.push(`- ${item.qty} x ${item.product.name} (${money(item.product.price * item.qty)})`);
+        }
+        lines.push(`Total: ${money(cartTotal())}`);
+      }
+
+      const notes = document.getElementById("orderNotes").value.trim();
+      if(notes) lines.push(`Notas: ${notes}`);
+
+      lines.push("¿Me confirmas disponibilidad, costo de delivery y hora de entrega?");
+      return lines.join("\n");
+    }
+
+    document.getElementById("checkoutWhats").addEventListener("click", () => {
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildWhatsMessage())}`;
+      window.open(url, "_blank");
+    });
+
+    // Initial render
+    renderGrid();
+    renderCart();
+  </script>
+</body>
+</html>
